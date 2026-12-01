@@ -49,7 +49,7 @@ export default function Home() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="AI matches (test)"
-            onPress={() => router.push("/report/matches" as never)}
+            onPress={() => router.replace("/report/matches")}
             style={({ pressed }) => [styles.bell, pressed && styles.pressed]}
           >
             <Ionicons name="sparkles-outline" size={22} color={brand.ink} />
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
   },
   headerActions: { flexDirection: "row", alignItems: "center", gap: 10 },
   greeting: { fontSize: 15, color: brand.muted },
-  name: { fontSize: 28, fontWeight: "800", color: brand.ink },
+  name: { fontSize: 28, fontWeight: "700", color: brand.ink },
   bell: {
     width: 48,
     height: 48,
@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  actionTitle: { fontSize: 19, fontWeight: "800", lineHeight: 24 },
+  actionTitle: { fontSize: 19, fontWeight: "600", lineHeight: 24 },
   actionSub: { marginTop: 4, fontSize: 13 },
 
   sectionRow: {
@@ -248,7 +248,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
   },
-  section: { fontSize: 19, fontWeight: "800", color: brand.ink },
+  section: { fontSize: 19, fontWeight: "600", color: brand.ink },
   link: { fontSize: 14, fontWeight: "600", color: brand.muted },
 
   report: {
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   reportBody: { flex: 1, marginLeft: 14, minWidth: 0, justifyContent: "center", backgroundColor: "red" },
-  reportTitle: { fontSize: 17, fontWeight: "800", color: brand.ink },
+  reportTitle: { fontSize: 17, fontWeight: "600", color: brand.ink },
   reportMeta: { marginTop: 2, fontSize: 14, color: brand.muted },
   pill: {
     alignSelf: "flex-start",
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     backgroundColor: YELLOW,
   },
-  pillText: { fontSize: 12, fontWeight: "700", color: brand.ink },
+  pillText: { fontSize: 12, fontWeight: "600", color: brand.ink },
 
   grid: {
     marginTop: 12,
@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
   nearTitle: {
     marginTop: 8,
     fontSize: 16,
-    fontWeight: "800",
+    fontWeight: "600",
     color: brand.ink,
   },
   nearMeta: { fontSize: 13, color: brand.muted },

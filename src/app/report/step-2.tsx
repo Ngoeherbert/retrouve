@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     right: 0,
     textAlign: "center",
     fontSize: 17,
-    fontWeight: "700",
+    fontWeight: "600",
     color: brand.ink,
   },
 
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
 
   // form
   field: { gap: 8 },
-  label: { fontSize: 13, fontWeight: "800", color: brand.ink },
+  label: { fontSize: 13, fontWeight: "600", color: brand.ink },
   input: {
     height: 56,
     borderRadius: 20,
@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   chipActive: { backgroundColor: brand.ink },
-  chipText: { fontSize: 13, fontWeight: "800" },
+  chipText: { fontSize: 13, fontWeight: "600" },
   hint: { marginTop: 10, fontSize: 13, color: brand.muted },
 
   spacer: { flex: 1, minHeight: 24 },

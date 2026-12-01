@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
   },
   chipActive: { backgroundColor: brand.ink },
   chipIdle: { backgroundColor: brand.white },
-  chipText: { fontSize: 14, fontWeight: "700" },
+  chipText: { fontSize: 14, fontWeight: "600" },
 
   pin: {
     width: 44,
@@ -333,7 +333,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  clusterText: { color: brand.white, fontSize: 15, fontWeight: "700" },
+  clusterText: { color: brand.white, fontSize: 15, fontWeight: "600" },
 
   locate: {
     position: "absolute",

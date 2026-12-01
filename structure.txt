@@ -1,0 +1,378 @@
+== TREE ==
+./.gitignore
+./.npmrc
+./.vscode/extensions.json
+./.vscode/settings.json
+./AGENTS.md
+./LICENSE
+./README.md
+./app.json
+./assets/expo.icon/Assets/expo-symbol 2.svg
+./assets/expo.icon/Assets/grid.png
+./assets/expo.icon/icon.json
+./assets/images/android-icon-background.png
+./assets/images/android-icon-foreground.png
+./assets/images/android-icon-monochrome.png
+./assets/images/expo-badge-white.png
+./assets/images/expo-badge.png
+./assets/images/expo-logo.png
+./assets/images/favicon.png
+./assets/images/icon.png
+./assets/images/logo-glow.png
+./assets/images/react-logo.png
+./assets/images/react-logo@2x.png
+./assets/images/react-logo@3x.png
+./assets/images/splash-icon.png
+./assets/images/tabIcons/explore.png
+./assets/images/tabIcons/explore@2x.png
+./assets/images/tabIcons/explore@3x.png
+./assets/images/tabIcons/home.png
+./assets/images/tabIcons/home@2x.png
+./assets/images/tabIcons/home@3x.png
+./assets/images/tutorial-web.png
+./babel.config.js
+./eslint.config.js
+./expo-env.d.ts
+./metro.config.js
+./nativewind-env.d.ts
+./package.json
+./pnpm-lock.yaml
+./scripts/reset-project.js
+./src/app/(auth)/_layout.tsx
+./src/app/(auth)/forgot-password.tsx
+./src/app/(auth)/location-permission.tsx
+./src/app/(auth)/sign-in.tsx
+./src/app/(auth)/sign-up.tsx
+./src/app/(auth)/verify-phone.tsx
+./src/app/(tabs)/_layout.tsx
+./src/app/(tabs)/index.tsx
+./src/app/(tabs)/messages/_layout.tsx
+./src/app/(tabs)/messages/index.tsx
+./src/app/(tabs)/profile/_layout.tsx
+./src/app/(tabs)/profile/index.tsx
+./src/app/(tabs)/search/_layout.tsx
+./src/app/(tabs)/search/empty.tsx
+./src/app/(tabs)/search/index.tsx
+./src/app/(tabs)/search/map.tsx
+./src/app/_layout.tsx
+./src/app/activity.tsx
+./src/app/claim/[id]/_layout.tsx
+./src/app/claim/[id]/arrange.tsx
+./src/app/claim/[id]/decline.tsx
+./src/app/claim/[id]/declined.tsx
+./src/app/claim/[id]/handover.tsx
+./src/app/claim/[id]/index.tsx
+./src/app/claim/[id]/more-info.tsx
+./src/app/claim/[id]/pickup.tsx
+./src/app/claim/[id]/prove.tsx
+./src/app/claim/[id]/received.tsx
+./src/app/claim/[id]/review.tsx
+./src/app/claim/[id]/sent.tsx
+./src/app/claim/[id]/status.tsx
+./src/app/dev-index.tsx
+./src/app/explore.tsx
+./src/app/filters.tsx
+./src/app/handover/[id].tsx
+./src/app/index.tsx
+./src/app/item/[id].tsx
+./src/app/messages/[id].tsx
+./src/app/my-report/[id].tsx
+./src/app/my-report/[id]/claims.tsx
+./src/app/my-report/claims/[id].tsx
+./src/app/notifications.tsx
+./src/app/rate/[id].tsx
+./src/app/ratings.tsx
+./src/app/report-post/[id].tsx
+./src/app/report-problem.tsx
+./src/app/report/_layout.tsx
+./src/app/report/matches.tsx
+./src/app/report/published.tsx
+./src/app/report/step-1.tsx
+./src/app/report/step-2.tsx
+./src/app/report/step-3.tsx
+./src/app/report/step-4.tsx
+./src/app/saved-searches.tsx
+./src/app/settings/_layout.tsx
+./src/app/settings/delete-account.tsx
+./src/app/settings/edit-profile.tsx
+./src/app/settings/help-center.tsx
+./src/app/settings/index.tsx
+./src/app/settings/language.tsx
+./src/app/settings/notifications.tsx
+./src/app/settings/password-security.tsx
+./src/app/settings/terms-privacy/[doc].tsx
+./src/app/settings/terms-privacy/data-usage.tsx
+./src/app/settings/terms-privacy/index.tsx
+./src/app/settings/theme.tsx
+./src/app/settings/verification.tsx
+./src/app/user/[id].tsx
+./src/components/ScreenPlaceholder.tsx
+./src/components/animated-icon.module.css
+./src/components/animated-icon.tsx
+./src/components/animated-icon.web.tsx
+./src/components/app-tabs.tsx
+./src/components/app-tabs.web.tsx
+./src/components/auth-screen.tsx
+./src/components/button.tsx
+./src/components/chip.tsx
+./src/components/claim-ui.tsx
+./src/components/external-link.tsx
+./src/components/field.tsx
+./src/components/filters-sheet.tsx
+./src/components/floating-nav.tsx
+./src/components/hint-row.tsx
+./src/components/icon.tsx
+./src/components/item-card.tsx
+./src/components/range-slider.tsx
+./src/components/rate-sheet.tsx
+./src/components/rating-ui.tsx
+./src/components/report-sheet.tsx
+./src/components/search-bar.tsx
+./src/components/themed-text.tsx
+./src/components/themed-view.tsx
+./src/components/toggle-switch.tsx
+./src/components/toggle.tsx
+./src/components/ui/collapsible.tsx
+./src/components/web-badge.tsx
+./src/constants/theme.ts
+./src/global.css
+./src/hooks/use-color-scheme.ts
+./src/hooks/use-color-scheme.web.ts
+./src/hooks/use-theme.ts
+./src/lib/handover.ts
+./src/lib/place.ts
+./structure.txt
+./tailwind.config.js
+./tsconfig.json
+
+== package.json ==
+{
+  "name": "retrouve",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo/ui": "~58.0.27",
+    "@expo/vector-icons": "^15.1.1",
+    "@gorhom/bottom-sheet": "^5.2.14",
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "@hugeicons/react-native": "^1.0.16",
+    "@maplibre/maplibre-react-native": "^11.5.1",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-navigation/native": "^6.1.18",
+    "@shopify/flash-list": "2.3.2",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "expo": "~58.0.23",
+    "expo-camera": "~58.0.14",
+    "expo-clipboard": "~58.0.4",
+    "expo-constants": "~58.0.15",
+    "expo-device": "~58.0.5",
+    "expo-font": "~58.0.11",
+    "expo-glass-effect": "~58.0.5",
+    "expo-haptics": "~58.0.7",
+    "expo-image": "~58.0.18",
+    "expo-image-manipulator": "~58.0.16",
+    "expo-image-picker": "~58.0.10",
+    "expo-linking": "~58.0.16",
+    "expo-localization": "~58.0.5",
+    "expo-location": "~58.0.20",
+    "expo-notifications": "~58.1.8",
+    "expo-router": "~58.0.30",
+    "expo-secure-store": "~58.0.2",
+    "expo-sharing": "~58.0.22",
+    "expo-splash-screen": "~58.0.13",
+    "expo-status-bar": "~58.0.4",
+    "expo-symbols": "~58.0.4",
+    "expo-system-ui": "~58.0.7",
+    "expo-web-browser": "~58.0.7",
+    "nativewind": "^4.2.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-hook-form": "^7.91.0",
+    "react-native": "0.88.1",
+    "react-native-css-interop": "0.2.7",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-keyboard-controller": "1.22.7",
+    "react-native-maps": "1.29.11",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "~0.21.4",
+    "react-native-worklets": "0.13.0",
+    "sonner-native": "^0.27.0",
+    "tailwind-merge": "^3.7.0",
+    "tailwindcss": "^3.4.19",
+    "zod": "^4.6.7",
+    "zustand": "^5.0.16"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "reset-project": "node ./scripts/reset-project.js",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "lint": "expo lint"
+  },
+  "private": true
+}
+
+== tsconfig.json ==
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@/assets/*": [
+        "./assets/*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts",
+    "nativewind-env.d.ts"
+  ]
+}
+== tailwind / babel / metro ==
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  presets: [require("nativewind/preset")],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+module.exports = function (api) {
+  api.cache(true);
+  return {
+    presets: [
+      ["babel-preset-expo", { jsxImportSource: "nativewind" }],
+      "nativewind/babel",
+    ],
+    plugins: ["react-native-worklets/plugin"],
+  };
+};
+const { getDefaultConfig } = require("expo/metro-config");
+const { withNativeWind } = require("nativewind/metro");
+const path = require("path");
+const fs = require("fs");
+
+const config = getDefaultConfig(__dirname);
+
+config.resolver.nodeModulesPaths = [
+  path.resolve(__dirname, "node_modules"),
+];
+
+const nativeWindConfig = withNativeWind(config, { input: "./src/global.css" });
+const upstreamResolveRequest = nativeWindConfig.resolver.resolveRequest;
+
+nativeWindConfig.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (moduleName === "react-native-css-interop/jsx-runtime") {
+    const filePath = path.resolve(
+      __dirname,
+      "node_modules/react-native-css-interop/dist/runtime/jsx-runtime.js"
+    );
+    if (fs.existsSync(filePath)) return { filePath, type: "sourceFile" };
+  }
+  if (moduleName === "react-native-css-interop/jsx-dev-runtime") {
+    const filePath = path.resolve(
+      __dirname,
+      "node_modules/react-native-css-interop/dist/runtime/jsx-dev-runtime.js"
+    );
+    if (fs.existsSync(filePath)) return { filePath, type: "sourceFile" };
+  }
+  if (upstreamResolveRequest) return upstreamResolveRequest(context, moduleName, platform);
+  return context.resolveRequest(context, moduleName, platform);
+};
+
+module.exports = nativeWindConfig;
+
+== theme ==
+/**
+ * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
+ * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
+ */
+
+import "@/global.css";
+
+import { Platform } from "react-native";
+
+export const Colors = {
+  light: {
+    text: "#000000",
+    background: "#ffffff",
+    backgroundElement: "#F0F0F3",
+    backgroundSelected: "#E0E1E6",
+    textSecondary: "#60646C",
+  },
+  dark: {
+    text: "#ffffff",
+    background: "#000000",
+    backgroundElement: "#212225",
+    backgroundSelected: "#2E3135",
+    textSecondary: "#B0B4BA",
+  },
+} as const;
+
+/** Retrouve brand colors (light design). */
+export const Brand = {
+  bg: "#F1F2F7",
+  ink: "#0B0F14",
+  yellow: "#FFD43B",
+  white: "#FFFFFF",
+  muted: "#5B6270",
+  mutedOnDark: "#B9BEC9",
+} as const;
+
+export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+
+export const Fonts = Platform.select({
+  ios: {
+    /** iOS `UIFontDescriptorSystemDesignDefault` */
+    sans: "system-ui",
+    /** iOS `UIFontDescriptorSystemDesignSerif` */
+    serif: "ui-serif",
+    /** iOS `UIFontDescriptorSystemDesignRounded` */
+    rounded: "ui-rounded",
+    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
+    mono: "ui-monospace",
+  },
+  default: {
+    sans: "normal",
+    serif: "serif",
+    rounded: "normal",
+    mono: "monospace",
+  },
+  web: {
+    sans: "var(--font-display)",
+    serif: "var(--font-serif)",
+    rounded: "var(--font-rounded)",
+    mono: "var(--font-mono)",
+  },
+});
+
+export const Spacing = {
+  half: 2,
+  one: 4,
+  two: 8,
+  three: 16,
+  four: 24,
+  five: 32,
+  six: 64,
+} as const;
+
+export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
+export const MaxContentWidth = 800;

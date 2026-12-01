@@ -1,0 +1,1949 @@
+===== src/app/_layout.tsx =====
+import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { useColorScheme } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { AnimatedSplashOverlay } from '@/components/animated-icon';
+import '../global.css';
+
+SplashScreen.preventAutoHideAsync();
+
+export default function RootLayout() {
+  const colorScheme = useColorScheme();
+  return (
+    <SafeAreaProvider>
+      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+        <AnimatedSplashOverlay />
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="(auth)" />
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="item/[id]" />
+          <Stack.Screen name="report" />
+          <Stack.Screen name="claim/[id]/prove" />
+          <Stack.Screen name="claim/[id]/status" />
+          <Stack.Screen name="claim/[id]/review" />
+          <Stack.Screen name="handover/[id]" />
+          <Stack.Screen name="messages/[id]" />
+          <Stack.Screen name="notifications" />
+          <Stack.Screen name="activity" />
+          <Stack.Screen name="saved-searches" />
+          <Stack.Screen name="user/[id]" />
+          <Stack.Screen name="ratings" />
+          <Stack.Screen name="settings" />
+          <Stack.Screen name="my-report/[id]" />
+          <Stack.Screen name="dev-index" />
+          <Stack.Screen name="filters" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="rate/[id]" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="report-post/[id]" options={{ presentation: 'modal' }} />
+        </Stack>
+      </ThemeProvider>
+    </SafeAreaProvider>
+  );
+}
+
+===== src/app/(tabs)/_layout.tsx =====
+import { Tabs, router } from 'expo-router';
+import { View, TouchableOpacity } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Icon } from '@/components/icon';
+
+function CustomTabBar({ state, navigation }: any) {
+  const insets = useSafeAreaInsets();
+  const go = (name: string) => {
+    if (navigation?.navigate) return navigation.navigate(name);
+    if (name === 'index') return router.navigate('/(tabs)' as never);
+    return router.navigate(`/(tabs)/${name}` as never);
+  };
+
+  const isFocused = (routeName: string) => {
+    const route = state.routes[state.index];
+    if (routeName === 'index' && route.name === 'index') return true;
+    if (routeName === 'search' && route.name === 'search') return true;
+    if (routeName === 'messages' && route.name === 'messages') return true;
+    if (routeName === 'profile' && route.name === 'profile') return true;
+    return false;
+  };
+
+  return (
+    <View 
+      style={{ 
+        position: 'absolute',
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-around',
+        paddingHorizontal: 16,
+        backgroundColor: '#1a1a1a',
+        left: 16,
+        right: 16,
+        bottom: insets.bottom + 12,
+        borderRadius: 50,
+        height: 65
+      }}
+    >
+      <TouchableOpacity
+        onPress={() => go('index')}
+        style={{ alignItems: 'center', justifyContent: 'center', flex: 1 }}
+      >
+        <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: isFocused('index') ? '#FFD43B' : 'transparent' }}>
+          <Icon name="home" size={20} color={isFocused('index') ? '#000' : '#fff'} />
+        </View>
+      </TouchableOpacity>
+      
+      <TouchableOpacity
+        onPress={() => go('search')}
+        style={{ alignItems: 'center', justifyContent: 'center', flex: 1 }}
+      >
+        <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: isFocused('search') ? '#FFD43B' : 'transparent' }}>
+          <Icon name="search" size={20} color={isFocused('search') ? '#000' : '#fff'} />
+        </View>
+      </TouchableOpacity>
+      
+      <TouchableOpacity
+        onPress={() => router.push('/report/step-1')}
+        style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFD43B' }}
+      >
+        <Icon name="add" size={24} color="#000" />
+      </TouchableOpacity>
+      
+      <TouchableOpacity
+        onPress={() => go('messages')}
+        style={{ alignItems: 'center', justifyContent: 'center', flex: 1 }}
+      >
+        <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: isFocused('messages') ? '#FFD43B' : 'transparent' }}>
+          <Icon name="chat" size={20} color={isFocused('messages') ? '#000' : '#fff'} />
+        </View>
+      </TouchableOpacity>
+      
+      <TouchableOpacity
+        onPress={() => go('profile')}
+        style={{ alignItems: 'center', justifyContent: 'center', flex: 1 }}
+      >
+        <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: isFocused('profile') ? '#FFD43B' : 'transparent' }}>
+          <Icon name="profile" size={20} color={isFocused('profile') ? '#000' : '#fff'} />
+        </View>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+export default function TabLayout() {
+  return (
+    <Tabs
+      tabBar={(props) => <CustomTabBar {...props} />}
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <Tabs.Screen name="index" />
+      <Tabs.Screen name="search" />
+      <Tabs.Screen name="messages" />
+      <Tabs.Screen name="profile" />
+    </Tabs>
+  );
+}
+
+===== src/components/floating-nav.tsx =====
+import { Pressable, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { Brand as brand } from "@/constants/theme";
+import { Icon } from "@/components/icon";
+
+export const NAV_HEIGHT = 68;
+
+const ITEMS = [
+  { key: "home", label: "Home", icon: "home" as const },
+  { key: "search", label: "Search", icon: "search" as const },
+  { key: "report", label: "New report", icon: "add" as const },
+  { key: "messages", label: "Messages", icon: "chat" as const },
+  { key: "profile", label: "Profile", icon: "profile" as const },
+] as const;
+
+export type NavKey = (typeof ITEMS)[number]["key"];
+
+export function FloatingNav({
+  active,
+  onSelect,
+}: {
+  active: NavKey;
+  onSelect: (key: NavKey) => void;
+}) {
+  const insets = useSafeAreaInsets();
+
+  return (
+    <View style={[styles.bar, { bottom: Math.max(insets.bottom, 16) }]}>
+      {ITEMS.map((item) => {
+        const selected = item.key === active;
+        return (
+          <Pressable
+            key={item.key}
+            accessibilityRole="tab"
+            accessibilityLabel={item.label}
+            accessibilityState={{ selected }}
+            onPress={() => onSelect(item.key)}
+            style={[styles.item, selected && styles.itemSelected]}
+          >
+            <Icon 
+              name={item.icon}
+              size={item.key === "report" ? 28 : 22} 
+              color={selected ? brand.ink : brand.white} 
+            />
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  bar: {
+    position: "absolute",
+    left: 20,
+    right: 20,
+    height: NAV_HEIGHT,
+    borderRadius: NAV_HEIGHT / 2,
+    paddingHorizontal: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: brand.ink,
+  },
+  item: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  itemSelected: { backgroundColor: brand.yellow },
+});
+
+===== src/components/button.tsx =====
+import { useState, type ReactNode } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+
+import { Brand as brand } from "@/constants/theme";
+
+const BACKGROUNDS = {
+  yellow: brand.yellow,
+  white: brand.white,
+  grey: brand.bg,
+} as const;
+
+type Props = {
+  label: string;
+  onPress: () => void;
+  tone?: "yellow" | "white" | "grey";
+  compact?: boolean;
+  disabled?: boolean;
+  leading?: ReactNode;
+};
+
+export function Button({
+  label,
+  onPress,
+  tone = "yellow",
+  compact = false,
+  disabled,
+  leading,
+}: Props) {
+  const [pressed, setPressed] = useState(false);
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      style={[
+        styles.button,
+        { backgroundColor: BACKGROUNDS[tone] },
+        compact && styles.compact,
+        pressed && styles.pressed,
+      ]}
+    >
+      {leading ? <View style={styles.leading}>{leading}</View> : null}
+      <Text style={[styles.label, compact && styles.labelCompact]}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  button: {
+    height: 56,
+    borderRadius: 28,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  compact: { height: 42, borderRadius: 21 },
+  pressed: { transform: [{ scale: 0.97 }], opacity: 0.8 },
+  leading: { marginRight: 10 },
+  label: {
+    fontSize: 17,
+    fontWeight: "600",
+    letterSpacing: -0.2,
+    color: brand.ink,
+  },
+  labelCompact: { fontSize: 15 },
+});
+
+===== src/components/icon.tsx =====
+import { HugeiconsIcon } from "@hugeicons/react-native";
+import {
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  Add01Icon,
+  Backpack01Icon,
+  Camera01Icon,
+  Cancel01Icon,
+  File01Icon,
+  Home01Icon,
+  Key01Icon,
+  Location01Icon,
+  LocateFixedIcon,
+  Message01Icon,
+  MoreVerticalIcon,
+  Notification01Icon,
+  Search01Icon,
+  SlidersHorizontalIcon,
+  SmartPhone01Icon,
+  Tick02Icon,
+  User02Icon,
+  Wallet01Icon,
+  Sun01Icon,
+} from "@hugeicons/core-free-icons";
+
+import { Brand as brand } from "@/constants/theme";
+
+const icons = {
+  home: Home01Icon,
+  search: Search01Icon,
+  add: Add01Icon,
+  chat: Message01Icon,
+  profile: User02Icon,
+  bell: Notification01Icon,
+  pin: Location01Icon,
+  locate: LocateFixedIcon,
+  filter: SlidersHorizontalIcon,
+  close: Cancel01Icon,
+  check: Tick02Icon,
+  back: ArrowLeft01Icon,
+  next: ArrowRight01Icon,
+  more: MoreVerticalIcon,
+  camera: Camera01Icon,
+  wallet: Wallet01Icon,
+  bag: Backpack01Icon,
+  phone: SmartPhone01Icon,
+  key: Key01Icon,
+  document: File01Icon,
+  sun: Sun01Icon,
+} as const;
+
+export type IconName = keyof typeof icons;
+
+// Icon for each item category in the filters sheet.
+export const CATEGORY_ICON: Record<string, IconName> = {
+  Wallets: "wallet",
+  Bags: "bag",
+  Phones: "phone",
+  Keys: "key",
+  Documents: "document",
+};
+
+type Props = {
+  name: IconName;
+  size?: number;
+  color?: string;
+  strokeWidth?: number;
+};
+
+export function Icon({
+  name,
+  size = 24,
+  color = brand.ink,
+  strokeWidth = 1.8,
+}: Props) {
+  const icon = icons[name] ?? icons.back;
+  return (
+    <HugeiconsIcon
+      icon={icon}
+      size={size}
+      color={color}
+      strokeWidth={strokeWidth}
+    />
+  );
+}
+
+export default Icon;
+
+===== src/components/field.tsx =====
+import { useState } from "react";
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type TextInputProps,
+} from "react-native";
+
+import { Brand as brand } from "@/constants/theme";
+
+type Props = TextInputProps & {
+  label: string;
+  secure?: boolean;
+};
+
+export function Field({ label, secure, ...input }: Props) {
+  const [hidden, setHidden] = useState(true);
+
+  return (
+    <View style={styles.wrap}>
+      <Text style={styles.label}>{label}</Text>
+      <View style={styles.box}>
+        <TextInput
+          placeholderTextColor={brand.muted}
+          autoCapitalize="none"
+          autoCorrect={false}
+          {...input}
+          secureTextEntry={secure && hidden}
+          style={styles.input}
+        />
+        {secure ? (
+          <Pressable
+            hitSlop={12}
+            accessibilityRole="button"
+            accessibilityLabel={hidden ? "Show password" : "Hide password"}
+            onPress={() => setHidden((h) => !h)}
+          >
+            <Text style={styles.toggle}>{hidden ? "Show" : "Hide"}</Text>
+          </Pressable>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { marginTop: 18 },
+  label: {
+    fontSize: 13.5,
+    fontWeight: "600",
+    color: brand.ink,
+    marginBottom: 8,
+  },
+  box: {
+    height: 56,
+    borderRadius: 20,
+    paddingHorizontal: 18,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: brand.white,
+  },
+  input: {
+    flex: 1,
+    height: "100%",
+    fontSize: 16,
+    color: brand.ink,
+  },
+  toggle: {
+    marginLeft: 12,
+    fontSize: 14,
+    fontWeight: "600",
+    color: brand.muted,
+  },
+});
+
+===== src/components/toggle.tsx =====
+import { StyleSheet, TouchableOpacity, View } from "react-native";
+
+import { Brand as brand } from "@/constants/theme";
+
+type Props = {
+  value: boolean;
+  onChange: (next: boolean) => void;
+  label: string;
+};
+
+// Dark track with a yellow knob when on, grey track with a white knob when off.
+export function Toggle({ value, onChange, label }: Props) {
+  return (
+    <TouchableOpacity
+      activeOpacity={0.85}
+      accessibilityRole="switch"
+      accessibilityLabel={label}
+      accessibilityState={{ checked: value }}
+      onPress={() => onChange(!value)}
+      hitSlop={8}
+      style={[styles.track, value ? styles.trackOn : styles.trackOff]}
+    >
+      <View style={[styles.knob, value ? styles.knobOn : styles.knobOff]} />
+    </TouchableOpacity>
+  );
+}
+
+export default Toggle;
+
+const styles = StyleSheet.create({
+  track: {
+    width: 52,
+    height: 32,
+    borderRadius: 16,
+    padding: 3,
+    justifyContent: "center",
+  },
+  trackOn: { backgroundColor: brand.ink },
+  trackOff: { backgroundColor: "#D5D9E2" },
+  knob: { width: 26, height: 26, borderRadius: 13 },
+  knobOn: { backgroundColor: brand.yellow, alignSelf: "flex-end" },
+  knobOff: { backgroundColor: brand.white, alignSelf: "flex-start" },
+});
+
+===== src/components/chip.tsx =====
+import { Pressable, StyleSheet, Text } from "react-native";
+
+import { Brand as brand } from "@/constants/theme";
+
+type Props = {
+  label: string;
+  selected?: boolean;
+  onPress: () => void;
+};
+
+export function Chip({ label, selected = false, onPress }: Props) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      onPress={onPress}
+      style={[styles.chip, selected && styles.chipOn]}
+    >
+      <Text style={[styles.label, selected && styles.labelOn]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  chip: {
+    height: 38,
+    paddingHorizontal: 17,
+    borderRadius: 19,
+    justifyContent: "center",
+    backgroundColor: brand.white,
+  },
+  chipOn: { backgroundColor: brand.ink },
+  label: { fontSize: 15, fontWeight: "600", color: brand.ink },
+  labelOn: { color: brand.white },
+});
+===== src/components/claim-ui.tsx =====
+import { ReactNode, useRef } from "react";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TextInputProps,
+  View,
+} from "react-native";
+import { router } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { Icon } from "@/components/icon";
+import { Brand as brand } from "@/constants/theme";
+
+export const DANGER = "#C0392B";
+export const DANGER_BG = "#FBE3DF";
+const LINE = "#E6E8EE";
+
+export function ClaimScreen({
+  title,
+  right,
+  footer,
+  children,
+  hideHeader,
+  topOffset = 0,
+}: {
+  title?: string;
+  right?: ReactNode;
+  footer?: ReactNode;
+  children: ReactNode;
+  hideHeader?: boolean;
+  topOffset?: number;
+}) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={s.screen}>
+      <ScrollView
+        contentContainerStyle={{
+          flexGrow: 1,
+          paddingTop: insets.top + 12 + topOffset,
+          paddingBottom: Math.max(insets.bottom, 20) + 4,
+        }}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        {!hideHeader && (
+          <View style={s.header}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Go back"
+              onPress={() =>
+                router.canGoBack() ? router.back() : router.replace("/(tabs)")
+              }
+              hitSlop={8}
+              className="w-12 h-12 rounded-full bg-white items-center justify-center"
+              style={({ pressed }) => [s.backShadow, pressed && s.pressed]}
+            >
+              <Icon name="back" size={22} color={brand.ink} strokeWidth={2} />
+            </Pressable>
+            {title ? (
+              <Text style={s.headerTitle} pointerEvents="none">
+                {title}
+              </Text>
+            ) : null}
+            {right}
+          </View>
+        )}
+        {children}
+        <View style={s.spacer} />
+        {footer ? <View style={s.footer}>{footer}</View> : null}
+      </ScrollView>
+    </View>
+  );
+}
+
+export function Intro({
+  title,
+  subtitle,
+  center,
+}: {
+  title: string;
+  subtitle?: string;
+  center?: boolean;
+}) {
+  return (
+    <View style={[s.intro, center && s.introCenter]}>
+      <Text style={[s.title, center && s.titleCenter]}>{title}</Text>
+      {subtitle ? (
+        <Text style={[s.subtitle, center && s.subtitleCenter]}>{subtitle}</Text>
+      ) : null}
+    </View>
+  );
+}
+
+export function Sheet({
+  title,
+  subtitle,
+  footer,
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  footer?: ReactNode;
+  children: ReactNode;
+}) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={s.sheetRoot}>
+      <Pressable
+        accessibilityLabel="Close"
+        style={StyleSheet.absoluteFill}
+        onPress={() => router.back()}
+      />
+      <View style={s.sheet}>
+        <View style={s.handle} />
+        <ScrollView
+          contentContainerStyle={{
+            flexGrow: 1,
+            paddingTop: 22,
+            paddingBottom: Math.max(insets.bottom, 20) + 4,
+          }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <Text style={s.sheetTitle}>{title}</Text>
+          {subtitle ? <Text style={s.sheetSubtitle}>{subtitle}</Text> : null}
+          <View style={s.sheetBody}>{children}</View>
+          <View style={s.spacer} />
+          {footer ? (
+            <View style={[s.footer, { paddingHorizontal: 0 }]}>{footer}</View>
+          ) : null}
+        </ScrollView>
+      </View>
+    </View>
+  );
+}
+
+type Tone = "ink" | "yellow" | "grey";
+
+export function Badge({ label, tone = "ink" }: { label: string; tone?: Tone }) {
+  const bg =
+    tone === "ink" ? brand.ink : tone === "yellow" ? brand.yellow : "#E6E8EE";
+  const fg =
+    tone === "ink" ? brand.white : tone === "yellow" ? brand.ink : brand.muted;
+  return (
+    <View style={[s.badge, { backgroundColor: bg }]}>
+      <Text style={[s.badgeText, { color: fg }]}>{label}</Text>
+    </View>
+  );
+}
+
+export function Avatar({
+  initials,
+  tint,
+  size = 48,
+}: {
+  initials: string;
+  tint: string;
+  size?: number;
+}) {
+  return (
+    <View
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        backgroundColor: tint,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <Text
+        style={{ fontSize: size * 0.36, fontWeight: "800", color: brand.ink }}
+      >
+        {initials}
+      </Text>
+    </View>
+  );
+}
+
+export function ItemCard({
+  title,
+  meta,
+  tint = "#D6DFEA",
+  badge,
+  badgeTone = "ink",
+}: {
+  title: string;
+  meta: string;
+  tint?: string;
+  badge?: string;
+  badgeTone?: Tone;
+}) {
+  return (
+    <View style={s.itemCard}>
+      <View style={[s.thumb, { backgroundColor: tint }]}>
+        <Icon name="wallet" size={26} color={brand.muted} />
+      </View>
+      <View style={s.itemBody}>
+        <Text style={s.itemTitle} numberOfLines={1}>
+          {title}
+        </Text>
+        <Text style={s.itemMeta} numberOfLines={1}>
+          {meta}
+        </Text>
+      </View>
+      {badge ? <Badge label={badge} tone={badgeTone} /> : null}
+    </View>
+  );
+}
+
+export function PillButton({
+  label,
+  tone = "white",
+  onPress,
+}: {
+  label: string;
+  tone?: "white" | "danger";
+  onPress?: () => void;
+}) {
+  const danger = tone === "danger";
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => [
+        s.pill,
+        { backgroundColor: danger ? DANGER_BG : brand.white },
+        pressed && s.pressed,
+      ]}
+    >
+      <Text style={[s.pillText, { color: danger ? DANGER : brand.ink }]}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+export function LinkButton({
+  label,
+  danger,
+  onPress,
+}: {
+  label: string;
+  danger?: boolean;
+  onPress?: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      hitSlop={8}
+      style={({ pressed }) => [s.link, pressed && s.pressed]}
+    >
+      <Text style={[s.linkText, { color: danger ? DANGER : brand.ink }]}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+export function RadioCard({
+  selected,
+  title,
+  sub,
+  onPress,
+}: {
+  selected: boolean;
+  title: string;
+  sub?: string;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityState={{ selected }}
+      onPress={onPress}
+      style={[s.radioCard, selected && s.radioCardOn]}
+    >
+      <View style={s.radio}>{selected && <View style={s.radioDot} />}</View>
+      <View style={{ flex: 1, marginLeft: 16 }}>
+        <Text style={s.radioTitle}>{title}</Text>
+        {sub ? <Text style={s.radioSub}>{sub}</Text> : null}
+      </View>
+    </Pressable>
+  );
+}
+
+export function Chip({
+  label,
+  active,
+  onPress,
+}: {
+  label: string;
+  active: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
+      onPress={onPress}
+      style={[s.chip, active && s.chipOn]}
+    >
+      <Text style={[s.chipText, { color: active ? brand.white : brand.ink }]}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+export function Label({ children }: { children: string }) {
+  return <Text style={s.label}>{children}</Text>;
+}
+
+export function SectionLabel({ children }: { children: string }) {
+  return <Text style={s.sectionLabel}>{children}</Text>;
+}
+
+export function Note({ children }: { children: string }) {
+  return <Text style={s.note}>{children}</Text>;
+}
+
+export function Input(props: TextInputProps & { tall?: boolean }) {
+  const { tall, style, ...rest } = props;
+  return (
+    <TextInput
+      placeholderTextColor="#8E94A3"
+      multiline={tall}
+      textAlignVertical={tall ? "top" : "center"}
+      style={[tall ? s.textarea : s.input, style]}
+      {...rest}
+    />
+  );
+}
+
+export function PhotoUpload({
+  label,
+  onPress,
+}: {
+  label: string;
+  onPress?: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={({ pressed }) => [s.upload, pressed && s.pressed]}
+    >
+      <Icon name="camera" size={18} color={brand.ink} />
+      <Text style={s.uploadText}>{label}</Text>
+    </Pressable>
+  );
+}
+
+export function DetailRows({
+  rows,
+}: {
+  rows: { label: string; value: string }[];
+}) {
+  return (
+    <View style={s.cardPlain}>
+      {rows.map((r, i) => (
+        <View key={r.label} style={[s.detailRow, i > 0 && s.divider]}>
+          <Text style={s.detailLabel}>{r.label}</Text>
+          <Text style={s.detailValue} numberOfLines={1}>
+            {r.value}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+export function ActionRows({
+  rows,
+}: {
+  rows: { label: string; onPress: () => void }[];
+}) {
+  return (
+    <View style={s.cardPlain}>
+      {rows.map((r, i) => (
+        <Pressable
+          key={r.label}
+          accessibilityRole="button"
+          onPress={r.onPress}
+          style={({ pressed }) => [
+            s.actionRow,
+            i > 0 && s.divider,
+            pressed && s.pressed,
+          ]}
+        >
+          <Text style={s.actionLabel}>{r.label}</Text>
+          <Icon name="next" size={20} color="#8E94A3" />
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+export const gutter = { paddingHorizontal: 20 } as const;
+
+const s = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: brand.bg },
+  pressed: { opacity: 0.85 },
+  spacer: { flex: 1, minHeight: 24 },
+  footer: { paddingHorizontal: 20, gap: 12 },
+
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+    height: 48,
+  },
+  backShadow: {
+    shadowColor: "#000",
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
+  },
+  headerTitle: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    textAlign: "center",
+    fontSize: 17,
+    fontWeight: "600",
+    color: brand.ink,
+  },
+
+  intro: { paddingHorizontal: 20, marginTop: 20, marginBottom: 18 },
+  introCenter: { alignItems: "center", paddingHorizontal: 36, marginBottom: 0 },
+  title: {
+    fontSize: 30,
+    fontWeight: "800",
+    color: brand.ink,
+    letterSpacing: -0.5,
+  },
+  titleCenter: { fontSize: 32, textAlign: "center", marginTop: 4 },
+  subtitle: { marginTop: 6, fontSize: 16, lineHeight: 22, color: brand.muted },
+  subtitleCenter: { textAlign: "center", lineHeight: 24, marginTop: 10 },
+
+  sheetRoot: { flex: 1, backgroundColor: "rgba(17,24,39,0.72)" },
+  sheet: {
+    flex: 1,
+    marginTop: 72,
+    backgroundColor: brand.bg,
+    borderTopLeftRadius: 40,
+    borderTopRightRadius: 40,
+    paddingHorizontal: 20,
+  },
+  handle: {
+    alignSelf: "center",
+    width: 40,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: "#C9CED8",
+    marginTop: 12,
+  },
+  sheetTitle: {
+    fontSize: 26,
+    fontWeight: "800",
+    color: brand.ink,
+    letterSpacing: -0.5,
+  },
+  sheetSubtitle: { marginTop: 6, fontSize: 15, color: brand.muted },
+  sheetBody: { marginTop: 18, gap: 10 },
+
+  badge: {
+    borderRadius: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    marginLeft: 8,
+  },
+  badgeText: { fontSize: 12, fontWeight: "600" },
+
+  itemCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: brand.white,
+    borderRadius: 28,
+    padding: 14,
+    marginHorizontal: 20,
+  },
+  thumb: {
+    width: 60,
+    height: 60,
+    borderRadius: 18,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  itemBody: { flex: 1, marginLeft: 14, minWidth: 0 },
+  itemTitle: { fontSize: 17, fontWeight: "600", color: brand.ink },
+  itemMeta: { marginTop: 4, fontSize: 14, color: brand.muted },
+
+  pill: {
+    height: 54,
+    borderRadius: 27,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  pillText: { fontSize: 16, fontWeight: "600" },
+  link: { alignItems: "center", paddingVertical: 10 },
+  linkText: { fontSize: 15, fontWeight: "600" },
+
+  radioCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: brand.white,
+    borderRadius: 24,
+    borderWidth: 2,
+    borderColor: "transparent",
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    minHeight: 56,
+  },
+  radioCardOn: { borderColor: brand.ink },
+  radio: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: brand.ink,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  radioDot: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: brand.ink,
+  },
+  radioTitle: { fontSize: 16, fontWeight: "600", color: brand.ink },
+  radioSub: { marginTop: 3, fontSize: 14, color: brand.muted },
+
+  chip: {
+    height: 38,
+    paddingHorizontal: 16,
+    borderRadius: 19,
+    backgroundColor: brand.white,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  chipOn: { backgroundColor: brand.ink },
+  chipText: { fontSize: 14, fontWeight: "600" },
+
+  label: { fontSize: 14, fontWeight: "600", color: brand.ink, marginBottom: 8 },
+  sectionLabel: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: brand.muted,
+    paddingHorizontal: 26,
+    marginTop: 18,
+    marginBottom: 10,
+  },
+  note: {
+    paddingHorizontal: 26,
+    marginTop: 14,
+    fontSize: 14,
+    color: brand.muted,
+  },
+
+  input: {
+    height: 56,
+    borderRadius: 20,
+    backgroundColor: brand.white,
+    paddingHorizontal: 18,
+    fontSize: 16,
+    color: brand.ink,
+  },
+  textarea: {
+    minHeight: 76,
+    borderRadius: 20,
+    backgroundColor: brand.white,
+    paddingHorizontal: 18,
+    paddingTop: 16,
+    paddingBottom: 16,
+    fontSize: 16,
+    color: brand.ink,
+  },
+
+  upload: {
+    height: 84,
+    borderRadius: 24,
+    borderWidth: 1.5,
+    borderStyle: "dashed",
+    borderColor: "#B9BCC9",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+  },
+  uploadText: { fontSize: 14, fontWeight: "600", color: brand.ink },
+
+  cardPlain: {
+    backgroundColor: brand.white,
+    borderRadius: 28,
+    paddingHorizontal: 18,
+    marginHorizontal: 20,
+  },
+  divider: { borderTopWidth: 1, borderTopColor: LINE },
+  detailRow: {
+    height: 47,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  detailLabel: { fontSize: 15, color: brand.muted },
+  detailValue: {
+    flexShrink: 1,
+    marginLeft: 16,
+    fontSize: 15,
+    fontWeight: "600",
+    color: brand.ink,
+  },
+  actionRow: {
+    height: 51,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  actionLabel: { fontSize: 16, fontWeight: "600", color: brand.ink },
+});
+
+export function StepList({
+  steps,
+}: {
+  steps: { title: string; sub: string }[];
+}) {
+  return (
+    <View style={stepStyles.card}>
+      {steps.map((step, i) => (
+        <View key={step.title} style={[stepStyles.row, i > 0 && stepStyles.divider]}>
+          <View style={stepStyles.circle}>
+            <Text style={stepStyles.number}>{i + 1}</Text>
+          </View>
+          <View style={stepStyles.body}>
+            <Text style={stepStyles.title}>{step.title}</Text>
+            <Text style={stepStyles.sub}>{step.sub}</Text>
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const stepStyles = StyleSheet.create({
+  card: {
+    backgroundColor: brand.white,
+    borderRadius: 28,
+    paddingHorizontal: 18,
+    marginHorizontal: 20,
+    marginTop: 16,
+  },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 15,
+  },
+  divider: { borderTopWidth: 1, borderTopColor: LINE },
+  circle: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: brand.yellow,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  number: { fontSize: 16, fontWeight: "600", color: brand.ink },
+  body: { flex: 1, marginLeft: 14 },
+  title: { fontSize: 17, fontWeight: "600", color: brand.ink },
+  sub: { marginTop: 2, fontSize: 15, color: brand.muted },
+});
+
+export function CheckCircle({ size = 84 }: { size?: number }) {
+  return (
+    <View
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        backgroundColor: brand.yellow,
+        alignItems: "center",
+        justifyContent: "center",
+        alignSelf: "center",
+      }}
+    >
+      <View
+        style={{
+          width: size * 0.17,
+          height: size * 0.33,
+          borderRightWidth: 4,
+          borderBottomWidth: 4,
+          borderColor: brand.ink,
+          borderRadius: 2,
+          marginTop: -size * 0.06,
+          transform: [{ rotate: "45deg" }],
+        }}
+      />
+    </View>
+  );
+}
+
+export function ChatBubble({
+  initials,
+  text,
+}: {
+  initials: string;
+  text: string;
+}) {
+  return (
+    <View style={chatStyles.row}>
+      <Avatar initials={initials} tint={brand.yellow} size={40} />
+      <View style={chatStyles.bubble}>
+        <Text style={chatStyles.text}>{text}</Text>
+      </View>
+    </View>
+  );
+}
+
+const chatStyles = StyleSheet.create({
+  row: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    paddingHorizontal: 20,
+    gap: 10,
+  },
+  bubble: {
+    flex: 1,
+    marginRight: 20,
+    backgroundColor: brand.white,
+    borderRadius: 24,
+    borderTopLeftRadius: 6,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
+  text: { fontSize: 16, lineHeight: 21, color: brand.ink },
+});
+
+export type TimelineStep = { title: string; sub: string };
+
+export function Timeline({
+  steps,
+  current,
+}: {
+  steps: TimelineStep[];
+  /** index of the active step; earlier steps are done, later ones upcoming */
+  current: number;
+}) {
+  return (
+    <View style={tlStyles.wrap}>
+      {steps.map((step, i) => {
+        const done = i < current;
+        const active = i === current;
+        const last = i === steps.length - 1;
+        return (
+          <View key={step.title} style={tlStyles.row}>
+            <View style={tlStyles.rail}>
+              <View
+                style={[
+                  tlStyles.dot,
+                  done && tlStyles.dotDone,
+                  active && tlStyles.dotActive,
+                ]}
+              >
+                {done ? <View style={tlStyles.tick} /> : null}
+              </View>
+              {!last ? (
+                <View style={[tlStyles.line, done && tlStyles.lineDone]} />
+              ) : null}
+            </View>
+            <View style={[tlStyles.body, last && { paddingBottom: 0 }]}>
+              <Text style={tlStyles.title}>{step.title}</Text>
+              <Text style={tlStyles.sub}>{step.sub}</Text>
+            </View>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+const tlStyles = StyleSheet.create({
+  wrap: { paddingHorizontal: 20, marginTop: 26 },
+  row: { flexDirection: "row" },
+  rail: { width: 28, alignItems: "center", marginRight: 16 },
+  dot: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: "#DDE1E9",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  dotDone: { backgroundColor: brand.ink },
+  dotActive: {
+    backgroundColor: brand.yellow,
+    borderWidth: 3,
+    borderColor: brand.ink,
+  },
+  tick: {
+    width: 6,
+    height: 11,
+    borderRightWidth: 2.5,
+    borderBottomWidth: 2.5,
+    borderColor: brand.yellow,
+    marginTop: -2,
+    transform: [{ rotate: "45deg" }],
+  },
+  line: { flex: 1, width: 2, backgroundColor: LINE, marginVertical: 2 },
+  lineDone: { backgroundColor: brand.ink },
+  body: { flex: 1, paddingBottom: 30, paddingTop: 1 },
+  title: { fontSize: 17, fontWeight: "600", color: brand.ink },
+  sub: { marginTop: 3, fontSize: 15, color: brand.muted },
+});
+
+export function XCircle({ size = 84 }: { size?: number }) {
+  const bar = {
+    position: "absolute" as const,
+    width: size * 0.34,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: brand.muted,
+  };
+  return (
+    <View
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        backgroundColor: "#E6E8EE",
+        alignItems: "center",
+        justifyContent: "center",
+        alignSelf: "center",
+      }}
+    >
+      <View style={[bar, { transform: [{ rotate: "45deg" }] }]} />
+      <View style={[bar, { transform: [{ rotate: "-45deg" }] }]} />
+    </View>
+  );
+}
+
+export function TextCard({
+  label,
+  text,
+  tone = "white",
+}: {
+  label: string;
+  text: string;
+  tone?: "white" | "yellow";
+}) {
+  return (
+    <View
+      style={[
+        tcStyles.card,
+        { backgroundColor: tone === "yellow" ? "#FEF0B9" : brand.white },
+      ]}
+    >
+      <Text style={tcStyles.label}>{label}</Text>
+      <Text style={tcStyles.text}>{text}</Text>
+    </View>
+  );
+}
+
+const tcStyles = StyleSheet.create({
+  card: {
+    borderRadius: 28,
+    paddingHorizontal: 18,
+    paddingVertical: 16,
+    marginHorizontal: 20,
+  },
+  label: { fontSize: 14, color: brand.muted },
+  text: { marginTop: 4, fontSize: 17, fontWeight: "600", color: brand.ink },
+});
+
+export function Banner({ title, sub }: { title: string; sub?: string }) {
+  return (
+    <View style={bnStyles.card}>
+      <View style={bnStyles.tick} />
+      <View style={{ flex: 1 }}>
+        <Text style={bnStyles.title}>{title}</Text>
+        {sub ? <Text style={bnStyles.sub}>{sub}</Text> : null}
+      </View>
+    </View>
+  );
+}
+
+const bnStyles = StyleSheet.create({
+  card: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: brand.yellow,
+    borderRadius: 28,
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    marginHorizontal: 20,
+    gap: 18,
+  },
+  tick: {
+    width: 10,
+    height: 18,
+    borderRightWidth: 3.5,
+    borderBottomWidth: 3.5,
+    borderColor: brand.ink,
+    marginLeft: 6,
+    marginTop: -4,
+    transform: [{ rotate: "45deg" }],
+  },
+  title: { fontSize: 20, fontWeight: "600", color: brand.ink },
+  sub: { marginTop: 3, fontSize: 15, color: "#3B3F4A" },
+});
+
+export function HandoverCodeCard({
+  code,
+  hint,
+}: {
+  code: string;
+  hint?: string;
+}) {
+  return (
+    <View style={hcStyles.card}>
+      <Text style={hcStyles.label}>Handover code</Text>
+      <Text
+        style={hcStyles.code}
+        accessibilityLabel={`Handover code ${code.split("").join(" ")}`}
+        adjustsFontSizeToFit
+        numberOfLines={1}
+      >
+        {code}
+      </Text>
+      {hint ? <Text style={hcStyles.hint}>{hint}</Text> : null}
+    </View>
+  );
+}
+
+const hcStyles = StyleSheet.create({
+  card: {
+    backgroundColor: brand.ink,
+    borderRadius: 32,
+    paddingVertical: 22,
+    paddingHorizontal: 20,
+    marginHorizontal: 20,
+    alignItems: "center",
+  },
+  label: { fontSize: 15, color: "#A9AFBD" },
+  code: {
+    marginTop: 8,
+    fontSize: 48,
+    fontWeight: "800",
+    letterSpacing: 8,
+    color: brand.yellow,
+  },
+  hint: { marginTop: 10, fontSize: 14, color: "#A9AFBD" },
+});
+
+export function StarRating({
+  value,
+  onChange,
+}: {
+  value: number;
+  onChange: (n: number) => void;
+}) {
+  return (
+    <View style={srStyles.row}>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <Pressable
+          key={n}
+          accessibilityRole="button"
+          accessibilityLabel={`${n} star${n > 1 ? "s" : ""}`}
+          accessibilityState={{ selected: n <= value }}
+          onPress={() => onChange(n)}
+          hitSlop={4}
+          style={srStyles.hit}
+        >
+          <Text
+            style={[srStyles.star, { color: n <= value ? brand.yellow : "#D5D9E2" }]}
+          >
+            ★
+          </Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+const srStyles = StyleSheet.create({
+  row: { flexDirection: "row", justifyContent: "center", gap: 2, marginTop: 24 },
+  hit: { minWidth: 44, minHeight: 48, alignItems: "center", justifyContent: "center" },
+  star: { fontSize: 46, lineHeight: 52 },
+});
+
+export function QACard({
+  items,
+}: {
+  items: { question: string; answer: string }[];
+}) {
+  return (
+    <View style={qaStyles.card}>
+      {items.map((it, i) => (
+        <View key={it.question} style={[qaStyles.item, i > 0 && qaStyles.divider]}>
+          <Text style={qaStyles.q}>{it.question}</Text>
+          <Text style={qaStyles.a}>{it.answer}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const qaStyles = StyleSheet.create({
+  card: {
+    backgroundColor: brand.white,
+    borderRadius: 28,
+    paddingHorizontal: 18,
+    marginHorizontal: 20,
+  },
+  item: { paddingVertical: 15 },
+  divider: { borderTopWidth: 1, borderTopColor: LINE },
+  q: { fontSize: 15, color: brand.muted },
+  a: { marginTop: 4, fontSize: 18, fontWeight: "600", color: brand.ink },
+});
+
+export function CodeBoxes({
+  value,
+  onChange,
+  prefix = "RT-",
+  length = 4,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  prefix?: string;
+  length?: number;
+}) {
+  const ref = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const active = Math.min(value.length, length - 1);
+  return (
+    <View style={cbStyles.row}>
+      <Text style={cbStyles.prefix}>{prefix}</Text>
+      {Array.from({ length }).map((_, i) => (
+        <View key={i} style={[cbStyles.box, i === active && cbStyles.boxOn]}>
+          <Text style={cbStyles.digit}>{value[i] ?? ""}</Text>
+        </View>
+      ))}
+      <TextInput
+        ref={ref}
+        autoFocus
+        value={value}
+        onChangeText={(t) => onChange(t.replace(/\D/g, "").slice(0, length))}
+        keyboardType="number-pad"
+        maxLength={length}
+        caretHidden
+        accessibilityLabel="Owner code digits"
+        style={cbStyles.hidden}
+      />
+    </View>
+  );
+}
+
+const cbStyles = StyleSheet.create({
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    paddingHorizontal: 20,
+  },
+  prefix: { fontSize: 22, fontWeight: "600", color: brand.ink },
+  box: {
+    flex: 1,
+    height: 64,
+    borderRadius: 20,
+    backgroundColor: brand.white,
+    borderWidth: 2,
+    borderColor: "transparent",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  boxOn: { borderColor: brand.ink },
+  digit: { fontSize: 28, fontWeight: "600", color: brand.ink },
+  hidden: { ...StyleSheet.absoluteFill, opacity: 0.02, color: "transparent" },
+});
+
+===== src/components/item-card.tsx =====
+import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from "react-native";
+
+import { Brand as brand } from "@/constants/theme";
+
+export type ItemStatus = "Found" | "Lost";
+
+export type Item = {
+  id: string;
+  title: string;
+  location: string;
+  time: string;
+  status: ItemStatus;
+  tint: string;
+  circle: string;
+};
+
+type Props = {
+  item: Item;
+  /** Defaults to navigating to /item/[id] */
+  onPress?: (item: Item) => void;
+  /** Override layout, e.g. width when used outside a 2-column grid */
+  style?: ViewStyle;
+};
+
+export function ItemCard({ item, onPress, style }: Props) {
+  const handlePress = () => {
+    if (onPress) onPress(item);
+    else router.push({ pathname: "/item/[id]", params: { id: item.id } });
+  };
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={handlePress}
+      style={({ pressed }) => [styles.card, style, pressed && styles.pressed]}
+    >
+      <View style={[styles.tile, { backgroundColor: item.tint }]}>
+        <View style={[styles.circle, { backgroundColor: item.circle }]}>
+          <Ionicons name="card-outline" size={28} color={brand.muted} />
+        </View>
+        <View style={styles.badge}>
+          <Text style={styles.badgeText}>{item.status}</Text>
+        </View>
+      </View>
+      <Text style={styles.title} numberOfLines={1}>
+        {item.title}
+      </Text>
+      <Text style={styles.meta} numberOfLines={1}>
+        {item.location}, {item.time}
+      </Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { width: "100%", flexGrow: 0, flexShrink: 1, marginBottom: 14 },
+  pressed: { opacity: 0.9 },
+  tile: {
+    width: "100%",
+    aspectRatio: 1.06,
+    borderRadius: 28,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  circle: {
+    width: 84,
+    height: 84,
+    borderRadius: 42,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  badge: {
+    position: "absolute",
+    top: 10,
+    left: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 14,
+    backgroundColor: brand.white,
+  },
+  badgeText: { fontSize: 12, fontWeight: "600", color: brand.ink },
+  title: {
+    marginTop: 10,
+    paddingHorizontal: 10,
+    fontSize: 16,
+    fontWeight: "600",
+    color: brand.ink,
+  },
+  meta: {
+    paddingHorizontal: 10,
+    marginTop: 2,
+    fontSize: 13,
+    color: brand.muted,
+  },
+});
+
+===== src/components/ScreenPlaceholder.tsx =====
+import { View, Text, TouchableOpacity } from 'react-native';
+import { useRouter, useSegments } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { Icon } from '@/components/icon';
+import { Brand as brand } from '@/constants/theme';
+
+interface ScreenPlaceholderProps {
+  title: string;
+}
+
+export function ScreenPlaceholder({ title }: ScreenPlaceholderProps) {
+  const router = useRouter();
+  const segments = useSegments() as string[];
+  const insets = useSafeAreaInsets();
+
+  const isTabRoot = segments[0] === '(tabs)';
+  const showBackButton = !isTabRoot;
+  const currentPath = '/' + segments.join('/');
+
+  return (
+    <View
+      className="flex-1 items-center justify-center px-4"
+      style={{ backgroundColor: brand.bg, paddingTop: insets.top, paddingBottom: insets.bottom }}
+    >
+      {showBackButton && (
+        <TouchableOpacity
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
+          onPress={() => router.back()}
+          activeOpacity={0.8}
+          className="absolute left-4 w-11 h-11 rounded-full bg-white items-center justify-center"
+          style={{ top: insets.top + 12 }}
+        >
+          <Icon name="back" size={22} color={brand.ink} strokeWidth={2} />
+        </TouchableOpacity>
+      )}
+
+      <Text className="text-2xl font-bold mb-2" style={{ color: brand.ink }}>
+        {title}
+      </Text>
+      <Text className="text-sm" style={{ color: brand.muted }}>
+        {currentPath}
+      </Text>
+    </View>
+  );
+}
+
+export default ScreenPlaceholder;
+
+===== src/app/claim/[id]/review.tsx =====
+import { StyleSheet, Text, View } from "react-native";
+import { router, useLocalSearchParams } from "expo-router";
+
+import { Button } from "@/components/button";
+import {
+  Avatar,
+  Badge,
+  ClaimScreen,
+  Intro,
+  LinkButton,
+  PillButton,
+  QACard,
+  SectionLabel,
+  TextCard,
+} from "@/components/claim-ui";
+import { Brand as brand } from "@/constants/theme";
+
+// TODO: replace with data from lib/mock-claims.ts once it exists
+const CLAIMANT = { name: "Amina Mbah", initials: "AM", tint: "#E6DAEE", claimed: "Claimed 12 min ago" };
+const ANSWERS = [
+  { question: "What is inside?", answer: "One bank card, student ID" },
+  { question: "Marks or details?", answer: "Small tear near the zip" },
+  { question: "When was it lost?", answer: "Today, around 9 am" },
+];
+const PRIVATE_NOTE = "Two cards, tear near the zip";
+
+export default function ReviewClaim() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+
+  return (
+    <ClaimScreen
+      footer={
+        <>
+          <Button
+            label="Approve and arrange pickup"
+            onPress={() =>
+              router.push({ pathname: "/claim/[id]/arrange", params: { id } })
+            }
+          />
+          <PillButton
+            label="Ask a question"
+            onPress={() =>
+              router.push({ pathname: "/messages/[id]", params: { id } })
+            }
+          />
+          <LinkButton
+            danger
+            label="Decline claim"
+            onPress={() =>
+              router.push({ pathname: "/claim/[id]/decline", params: { id } })
+            }
+          />
+        </>
+      }
+    >
+      <Intro title="Review claim" />
+      <View style={styles.claimant}>
+        <Avatar initials={CLAIMANT.initials} tint={CLAIMANT.tint} size={52} />
+        <View style={styles.body}>
+          <Text style={styles.name}>{CLAIMANT.name}</Text>
+          <Text style={styles.sub}>{CLAIMANT.claimed}</Text>
+        </View>
+        <Badge label="Verified" tone="yellow" />
+      </View>
+      <SectionLabel>Their answers</SectionLabel>
+      <QACard items={ANSWERS} />
+      <View style={styles.note}>
+        <TextCard label="Your private note" text={PRIVATE_NOTE} tone="yellow" />
+      </View>
+    </ClaimScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  claimant: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: brand.white,
+    borderRadius: 28,
+    padding: 14,
+    marginHorizontal: 20,
+  },
+  body: { flex: 1, marginLeft: 14, minWidth: 0 },
+  name: { fontSize: 19, fontWeight: "800", color: brand.ink },
+  sub: { marginTop: 3, fontSize: 15, color: brand.muted },
+  note: { marginTop: 14 },
+});
+
+===== src/app/dev-index.tsx =====
+import { ScrollView, Text, TouchableOpacity } from 'react-native';
+import { Link } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+export default function DevIndex() {
+  const insets = useSafeAreaInsets();
+  
+  const screens = [
+    { name: 'Welcome', path: '/' },
+    { name: 'Sign in', path: '/(auth)/sign-in' },
+    { name: 'Sign up', path: '/(auth)/sign-up' },
+    { name: 'Forgot password', path: '/(auth)/forgot-password' },
+    { name: 'Verify phone', path: '/(auth)/verify-phone' },
+    { name: 'Location permission', path: '/(auth)/location-permission' },
+    { name: 'Home', path: '/(tabs)' },
+    { name: 'Search results', path: '/(tabs)/search' },
+    { name: 'Search empty state', path: '/(tabs)/search/empty' },
+    { name: 'Map view', path: '/(tabs)/search/map' },
+    { name: 'Filters (modal)', path: '/filters' },
+    { name: 'Item detail', path: '/item/123' },
+    { name: 'What happened?', path: '/report/step-1' },
+    { name: 'Where was it?', path: '/report/step-2' },
+    { name: 'Hide private details', path: '/report/step-3' },
+    { name: 'Looks good?', path: '/report/step-4' },
+    { name: 'Report published', path: '/report/published' },
+    { name: 'Matches', path: '/report/matches' },
+    { name: 'Prove it is yours', path: '/claim/123/prove' },
+    { name: 'Your claim', path: '/claim/123/status' },
+    { name: 'Review claim (finder view)', path: '/claim/123/review' },
+    { name: 'Item returned and rating', path: '/handover/123' },
+    { name: 'Messages list', path: '/(tabs)/messages' },
+    { name: 'Chat thread', path: '/messages/123' },
+    { name: 'Notifications inbox', path: '/notifications' },
+    { name: 'Activity', path: '/activity' },
+    { name: 'Saved searches', path: '/saved-searches' },
+    { name: 'My profile', path: '/(tabs)/profile' },
+    { name: 'Public profile', path: '/user/123' },
+    { name: 'Ratings and reviews', path: '/ratings' },
+    { name: 'Rate user (modal)', path: '/rate/123' },
+    { name: 'Settings hub', path: '/settings' },
+    { name: 'Edit profile', path: '/settings/edit-profile' },
+    { name: 'Password security', path: '/settings/password-security' },
+    { name: 'ID and phone verification', path: '/settings/verification' },
+    { name: 'Notifications settings', path: '/settings/notifications' },
+    { name: 'Privacy location', path: '/settings/privacy-location' },
+    { name: 'Language', path: '/settings/language' },
+    { name: 'Delete account', path: '/settings/delete-account' },
+    { name: 'Terms privacy', path: '/settings/terms-privacy' },
+    { name: 'Help center', path: '/settings/help-center' },
+    { name: 'My report', path: '/my-report/123' },
+    { name: 'Report this post (modal)', path: '/report-post/123' },
+  ];
+  
+  return (
+    <ScrollView 
+      className="flex-1" 
+      style={{ backgroundColor: '#F1F2F7' }}
+      contentContainerStyle={{ paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20, paddingHorizontal: 16 }}
+    >
+      <Text className="text-2xl font-bold mb-6" style={{ color: '#0B0F14' }}>Dev Index</Text>
+      {screens.map((screen, index) => (
+        <Link key={index} href={screen.path as any} asChild>
+          <TouchableOpacity className="py-3 px-4 mb-2 bg-white rounded-lg">
+            <Text style={{ color: '#0B0F14' }}>{screen.name}</Text>
+            <Text className="text-xs mt-1" style={{ color: '#666' }}>{screen.path}</Text>
+          </TouchableOpacity>
+        </Link>
+      ))}
+    </ScrollView>
+  );
+}
+

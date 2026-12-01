@@ -86,12 +86,12 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     backgroundColor: brand.white,
   },
-  badgeText: { fontSize: 12, fontWeight: "700", color: brand.ink },
+  badgeText: { fontSize: 12, fontWeight: "600", color: brand.ink },
   title: {
     marginTop: 10,
     paddingHorizontal: 10,
     fontSize: 16,
-    fontWeight: "800",
+    fontWeight: "600",
     color: brand.ink,
   },
   meta: {

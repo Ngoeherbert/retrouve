@@ -19,7 +19,7 @@ const FINDER = "Daniel";
 const TAGS = ["Friendly", "On time", "Safe meetup", "Easy to reach"];
 
 export default function ItemReturnedAndRating() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  useLocalSearchParams<{ id: string }>();
   const [stars, setStars] = useState(5);
   const [tags, setTags] = useState<string[]>([]);
   const [note, setNote] = useState("");

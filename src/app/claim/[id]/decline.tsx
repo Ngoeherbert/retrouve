@@ -15,7 +15,7 @@ const REASONS = [
 ];
 
 export default function DeclineClaim() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  useLocalSearchParams<{ id: string }>();
   const [reason, setReason] = useState(REASONS[0]);
   const [message, setMessage] = useState("");
 

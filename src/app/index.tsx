@@ -217,11 +217,11 @@ const styles = StyleSheet.create({
     borderRadius: 13,
     justifyContent: "center",
   },
-  tagLabel: { fontSize: 12, fontWeight: "800", letterSpacing: 0.1 },
+  tagLabel: { fontSize: 12, fontWeight: "600", letterSpacing: 0.1 },
   cardTitle: {
     marginTop: 10,
     fontSize: 17,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: -0.3,
   },
   cardMeta: { marginTop: 3, fontSize: 13.5 },

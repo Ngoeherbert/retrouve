@@ -214,10 +214,10 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   title: { fontSize: 28, fontWeight: "800", color: brand.ink },
-  reset: { fontSize: 15, fontWeight: "700", color: brand.ink },
+  reset: { fontSize: 15, fontWeight: "600", color: brand.ink },
 
   body: { flex: 1, marginTop: 18 },
-  section: { fontSize: 13, fontWeight: "700", color: brand.ink },
+  section: { fontSize: 13, fontWeight: "600", color: brand.ink },
   sectionGap: { marginTop: 22 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 12 },
 
@@ -229,5 +229,5 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   within: { fontSize: 17, fontWeight: "600", color: brand.ink },
-  value: { fontSize: 17, fontWeight: "800", color: brand.ink },
+  value: { fontSize: 17, fontWeight: "600", color: brand.ink },
 });

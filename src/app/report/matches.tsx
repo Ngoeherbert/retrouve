@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     right: 0,
     textAlign: "center",
     fontSize: 17,
-    fontWeight: "700",
+    fontWeight: "600",
     color: brand.ink,
   },
   aiPill: {
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
-  aiText: { fontSize: 12, fontWeight: "800", color: brand.ink },
+  aiText: { fontSize: 12, fontWeight: "600", color: brand.ink },
 
   intro: { paddingHorizontal: 20, marginTop: 20 },
   title: {
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   cardBody: { flex: 1, marginLeft: 12, minWidth: 0 },
-  cardTitle: { fontSize: 16, fontWeight: "800", color: brand.ink },
+  cardTitle: { fontSize: 16, fontWeight: "600", color: brand.ink },
   cardMeta: { marginTop: 3, fontSize: 13, color: brand.muted },
 
   badge: {
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
   },
   badgeStrong: { backgroundColor: brand.ink },
   badgePossible: { backgroundColor: "#E6E8EE" },
-  badgeText: { fontSize: 12, fontWeight: "700" },
+  badgeText: { fontSize: 12, fontWeight: "600" },
 
   tags: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 14 },
   tag: {
@@ -283,9 +283,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   btnPrimary: { backgroundColor: brand.yellow },
-  btnPrimaryText: { fontSize: 14, fontWeight: "800", color: brand.ink },
+  btnPrimaryText: { fontSize: 14, fontWeight: "600", color: brand.ink },
   btnSecondary: { backgroundColor: brand.bg },
-  btnSecondaryText: { fontSize: 14, fontWeight: "700", color: brand.ink },
+  btnSecondaryText: { fontSize: 14, fontWeight: "600", color: brand.ink },
 
   empty: {
     backgroundColor: brand.white,
@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
     padding: 20,
     alignItems: "center",
   },
-  emptyTitle: { fontSize: 17, fontWeight: "800", color: brand.ink },
+  emptyTitle: { fontSize: 17, fontWeight: "600", color: brand.ink },
   emptyBody: {
     marginTop: 8,
     fontSize: 14,

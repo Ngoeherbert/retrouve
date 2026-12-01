@@ -296,7 +296,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  counterText: { fontSize: 12, fontWeight: "700", color: brand.white },
+  counterText: { fontSize: 12, fontWeight: "600", color: brand.white },
 
   topButtons: {
     position: "absolute",
@@ -334,10 +334,10 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   badgeLost: { backgroundColor: LOST_BG },
-  badgeText: { fontSize: 12, fontWeight: "700", color: brand.white },
+  badgeText: { fontSize: 12, fontWeight: "600", color: brand.white },
   badgeTextLost: { color: brand.muted },
   reported: { marginTop: 6, fontSize: 15, color: brand.muted },
-  reportedName: { fontWeight: "700", color: brand.ink },
+  reportedName: { fontWeight: "600", color: brand.ink },
 
   collect: {
     marginTop: 16,
@@ -378,7 +378,7 @@ const styles = StyleSheet.create({
     borderTopColor: DIVIDER,
   },
   rowLabel: { fontSize: 15, color: brand.muted },
-  rowValue: { fontSize: 15, fontWeight: "800", color: brand.ink },
+  rowValue: { fontSize: 15, fontWeight: "600", color: brand.ink },
 
   bar: {
     position: "absolute",

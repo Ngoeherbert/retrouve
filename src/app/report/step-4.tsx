@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
     right: 0,
     textAlign: "center",
     fontSize: 17,
-    fontWeight: "700",
+    fontWeight: "600",
     color: brand.ink,
   },
 
@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   summaryBody: { flex: 1, marginLeft: 14, minWidth: 0 },
-  summaryTitle: { fontSize: 16, fontWeight: "800", color: brand.ink },
+  summaryTitle: { fontSize: 16, fontWeight: "600", color: brand.ink },
   summaryMeta: { marginTop: 4, fontSize: 13, color: brand.muted },
   badge: {
     backgroundColor: brand.ink,
@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     marginLeft: 8,
   },
-  badgeText: { fontSize: 12, fontWeight: "700", color: brand.white },
+  badgeText: { fontSize: 12, fontWeight: "600", color: brand.white },
 
   details: { paddingHorizontal: 18 },
   row: {
@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     marginLeft: 16,
     fontSize: 15,
-    fontWeight: "800",
+    fontWeight: "600",
     color: brand.ink,
   },
 
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingVertical: 16,
   },
-  alertTitle: { fontSize: 16, fontWeight: "800", color: brand.ink },
+  alertTitle: { fontSize: 16, fontWeight: "600", color: brand.ink },
   alertSub: { marginTop: 3, fontSize: 13, color: brand.muted },
 
   switch: {

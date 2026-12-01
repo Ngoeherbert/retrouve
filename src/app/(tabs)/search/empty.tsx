@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
   chipActive: { backgroundColor: brand.ink },
   chipIdle: { backgroundColor: brand.white },
   chipArea: { backgroundColor: brand.yellow },
-  chipText: { fontSize: 14, fontWeight: "700" },
+  chipText: { fontSize: 14, fontWeight: "600" },
 
   center: {
     flex: 1,

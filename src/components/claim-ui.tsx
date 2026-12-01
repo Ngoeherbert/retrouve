@@ -429,7 +429,7 @@ const s = StyleSheet.create({
     right: 0,
     textAlign: "center",
     fontSize: 17,
-    fontWeight: "700",
+    fontWeight: "600",
     color: brand.ink,
   },
 
@@ -477,7 +477,7 @@ const s = StyleSheet.create({
     paddingVertical: 6,
     marginLeft: 8,
   },
-  badgeText: { fontSize: 12, fontWeight: "800" },
+  badgeText: { fontSize: 12, fontWeight: "600" },
 
   itemCard: {
     flexDirection: "row",
@@ -495,7 +495,7 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   itemBody: { flex: 1, marginLeft: 14, minWidth: 0 },
-  itemTitle: { fontSize: 17, fontWeight: "800", color: brand.ink },
+  itemTitle: { fontSize: 17, fontWeight: "600", color: brand.ink },
   itemMeta: { marginTop: 4, fontSize: 14, color: brand.muted },
 
   pill: {
@@ -504,9 +504,9 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  pillText: { fontSize: 16, fontWeight: "800" },
+  pillText: { fontSize: 16, fontWeight: "600" },
   link: { alignItems: "center", paddingVertical: 10 },
-  linkText: { fontSize: 15, fontWeight: "800" },
+  linkText: { fontSize: 15, fontWeight: "600" },
 
   radioCard: {
     flexDirection: "row",
@@ -535,7 +535,7 @@ const s = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: brand.ink,
   },
-  radioTitle: { fontSize: 16, fontWeight: "800", color: brand.ink },
+  radioTitle: { fontSize: 16, fontWeight: "600", color: brand.ink },
   radioSub: { marginTop: 3, fontSize: 14, color: brand.muted },
 
   chip: {
@@ -547,12 +547,12 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   chipOn: { backgroundColor: brand.ink },
-  chipText: { fontSize: 14, fontWeight: "800" },
+  chipText: { fontSize: 14, fontWeight: "600" },
 
-  label: { fontSize: 14, fontWeight: "800", color: brand.ink, marginBottom: 8 },
+  label: { fontSize: 14, fontWeight: "600", color: brand.ink, marginBottom: 8 },
   sectionLabel: {
     fontSize: 15,
-    fontWeight: "800",
+    fontWeight: "600",
     color: brand.muted,
     paddingHorizontal: 26,
     marginTop: 18,
@@ -595,7 +595,7 @@ const s = StyleSheet.create({
     justifyContent: "center",
     gap: 10,
   },
-  uploadText: { fontSize: 14, fontWeight: "700", color: brand.ink },
+  uploadText: { fontSize: 14, fontWeight: "600", color: brand.ink },
 
   cardPlain: {
     backgroundColor: brand.white,
@@ -615,7 +615,7 @@ const s = StyleSheet.create({
     flexShrink: 1,
     marginLeft: 16,
     fontSize: 15,
-    fontWeight: "800",
+    fontWeight: "600",
     color: brand.ink,
   },
   actionRow: {
@@ -624,7 +624,7 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
   },
-  actionLabel: { fontSize: 16, fontWeight: "800", color: brand.ink },
+  actionLabel: { fontSize: 16, fontWeight: "600", color: brand.ink },
 });
 
 export function StepList({
@@ -671,9 +671,9 @@ const stepStyles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  number: { fontSize: 16, fontWeight: "800", color: brand.ink },
+  number: { fontSize: 16, fontWeight: "600", color: brand.ink },
   body: { flex: 1, marginLeft: 14 },
-  title: { fontSize: 17, fontWeight: "800", color: brand.ink },
+  title: { fontSize: 17, fontWeight: "600", color: brand.ink },
   sub: { marginTop: 2, fontSize: 15, color: brand.muted },
 });
 
@@ -815,7 +815,7 @@ const tlStyles = StyleSheet.create({
   line: { flex: 1, width: 2, backgroundColor: LINE, marginVertical: 2 },
   lineDone: { backgroundColor: brand.ink },
   body: { flex: 1, paddingBottom: 30, paddingTop: 1 },
-  title: { fontSize: 17, fontWeight: "800", color: brand.ink },
+  title: { fontSize: 17, fontWeight: "600", color: brand.ink },
   sub: { marginTop: 3, fontSize: 15, color: brand.muted },
 });
 
@@ -875,7 +875,7 @@ const tcStyles = StyleSheet.create({
     marginHorizontal: 20,
   },
   label: { fontSize: 14, color: brand.muted },
-  text: { marginTop: 4, fontSize: 17, fontWeight: "800", color: brand.ink },
+  text: { marginTop: 4, fontSize: 17, fontWeight: "600", color: brand.ink },
 });
 
 export function Banner({ title, sub }: { title: string; sub?: string }) {
@@ -911,7 +911,7 @@ const bnStyles = StyleSheet.create({
     marginTop: -4,
     transform: [{ rotate: "45deg" }],
   },
-  title: { fontSize: 20, fontWeight: "800", color: brand.ink },
+  title: { fontSize: 20, fontWeight: "600", color: brand.ink },
   sub: { marginTop: 3, fontSize: 15, color: "#3B3F4A" },
 });
 
@@ -1021,7 +1021,7 @@ const qaStyles = StyleSheet.create({
   item: { paddingVertical: 15 },
   divider: { borderTopWidth: 1, borderTopColor: LINE },
   q: { fontSize: 15, color: brand.muted },
-  a: { marginTop: 4, fontSize: 18, fontWeight: "800", color: brand.ink },
+  a: { marginTop: 4, fontSize: 18, fontWeight: "600", color: brand.ink },
 });
 
 export function CodeBoxes({
@@ -1035,7 +1035,7 @@ export function CodeBoxes({
   prefix?: string;
   length?: number;
 }) {
-  const ref = useRef<TextInput>(null);
+  const ref = useRef<React.ComponentRef<typeof TextInput>>(null);
   const active = Math.min(value.length, length - 1);
   return (
     <View style={cbStyles.row}>
@@ -1067,7 +1067,7 @@ const cbStyles = StyleSheet.create({
     gap: 10,
     paddingHorizontal: 20,
   },
-  prefix: { fontSize: 22, fontWeight: "800", color: brand.ink },
+  prefix: { fontSize: 22, fontWeight: "600", color: brand.ink },
   box: {
     flex: 1,
     height: 64,
@@ -1079,6 +1079,6 @@ const cbStyles = StyleSheet.create({
     justifyContent: "center",
   },
   boxOn: { borderColor: brand.ink },
-  digit: { fontSize: 28, fontWeight: "800", color: brand.ink },
-  hidden: { ...StyleSheet.absoluteFillObject, opacity: 0.02, color: "transparent" },
+  digit: { fontSize: 28, fontWeight: "600", color: brand.ink },
+  hidden: { ...StyleSheet.absoluteFill, opacity: 0.02, color: "transparent" },
 });

@@ -30,6 +30,6 @@ const styles = StyleSheet.create({
     backgroundColor: brand.white,
   },
   chipOn: { backgroundColor: brand.ink },
-  label: { fontSize: 15, fontWeight: "700", color: brand.ink },
+  label: { fontSize: 15, fontWeight: "600", color: brand.ink },
   labelOn: { color: brand.white },
 });

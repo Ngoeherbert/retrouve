@@ -117,5 +117,5 @@ const styles = StyleSheet.create({
   hiddenInput: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0 },
 
   resend: { marginTop: 20, fontSize: 15, color: brand.muted },
-  resendAction: { fontWeight: "700", color: brand.ink },
+  resendAction: { fontWeight: "600", color: brand.ink },
 });

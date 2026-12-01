@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
   wrap: { marginTop: 18 },
   label: {
     fontSize: 13.5,
-    fontWeight: "700",
+    fontWeight: "600",
     color: brand.ink,
     marginBottom: 8,
   },
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   toggle: {
     marginLeft: 12,
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "600",
     color: brand.muted,
   },
 });

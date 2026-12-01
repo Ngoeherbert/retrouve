@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     height: 48,
   },
-  step: { fontSize: 13, fontWeight: "700", color: brand.muted },
+  step: { fontSize: 13, fontWeight: "600", color: brand.muted },
 
   progress: {
     flexDirection: "row",
@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   segmentActive: { backgroundColor: brand.ink },
-  segmentText: { fontSize: 15, fontWeight: "800" },
+  segmentText: { fontSize: 15, fontWeight: "600" },
 
   input: {
     height: 56,
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   chipActive: { backgroundColor: brand.ink },
-  chipText: { fontSize: 13, fontWeight: "800" },
+  chipText: { fontSize: 13, fontWeight: "600" },
 
   textarea: {
     minHeight: 84,

@@ -82,6 +82,6 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.85 },
   body: { flex: 1, marginLeft: 8, minWidth: 0 },
-  name: { fontSize: 17, fontWeight: "800", color: brand.ink },
+  name: { fontSize: 17, fontWeight: "600", color: brand.ink },
   sub: { marginTop: 2, fontSize: 14, color: brand.muted },
 });

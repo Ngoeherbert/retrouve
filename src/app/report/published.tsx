@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
   },
 
   matches: { paddingHorizontal: 20, marginTop: 56 },
-  sectionTitle: { fontSize: 16, fontWeight: "800", color: brand.ink },
+  sectionTitle: { fontSize: 16, fontWeight: "600", color: brand.ink },
   list: { marginTop: 12, gap: 10 },
 
   spacer: { flex: 1, minHeight: 32 },

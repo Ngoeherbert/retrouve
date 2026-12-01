@@ -20,6 +20,7 @@ import {
   Tick02Icon,
   User02Icon,
   Wallet01Icon,
+  Sun01Icon,
 } from "@hugeicons/core-free-icons";
 
 import { Brand as brand } from "@/constants/theme";
@@ -45,6 +46,7 @@ const icons = {
   phone: SmartPhone01Icon,
   key: Key01Icon,
   document: File01Icon,
+  sun: Sun01Icon,
 } as const;
 
 export type IconName = keyof typeof icons;
@@ -71,9 +73,10 @@ export function Icon({
   color = brand.ink,
   strokeWidth = 1.8,
 }: Props) {
+  const icon = icons[name] ?? icons.back;
   return (
     <HugeiconsIcon
-      icon={icons[name]}
+      icon={icon}
       size={size}
       color={color}
       strokeWidth={strokeWidth}

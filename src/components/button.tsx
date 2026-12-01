@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   leading: { marginRight: 10 },
   label: {
     fontSize: 17,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: -0.2,
     color: brand.ink,
   },

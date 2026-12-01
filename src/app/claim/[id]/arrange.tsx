@@ -22,7 +22,7 @@ const TIMES = ["Today 2 pm", "Today 5 pm", "Tomorrow 9 am", "Pick a time"];
 type Mode = "public" | "desk";
 
 export default function ArrangePickup() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  useLocalSearchParams<{ id: string }>();
   const [mode, setMode] = useState<Mode>("public");
   const [place, setPlace] = useState("Molyko Market main gate");
   const [time, setTime] = useState(TIMES[0]);

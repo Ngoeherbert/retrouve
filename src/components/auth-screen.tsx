@@ -117,5 +117,5 @@ const styles = StyleSheet.create({
 
   link: { alignSelf: "center", marginTop: 18 },
   linkPrompt: { fontSize: 15, color: brand.muted },
-  linkAction: { fontWeight: "700", color: brand.ink },
+  linkAction: { fontWeight: "600", color: brand.ink },
 });

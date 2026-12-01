@@ -12,7 +12,10 @@ export default function SettingsLayout() {
       <Stack.Screen name="language" options={{ headerShown: false }} />
       <Stack.Screen name="delete-account" options={{ headerShown: false }} />
       <Stack.Screen name="terms-privacy" options={{ headerShown: false }} />
+      <Stack.Screen name="terms-privacy/[doc]" options={{ headerShown: false }} />
+      <Stack.Screen name="terms-privacy/data-usage" options={{ headerShown: false }} />
       <Stack.Screen name="help-center" options={{ headerShown: false }} />
+      <Stack.Screen name="theme" options={{ headerShown: false }} />
     </Stack>
   );
 }

@@ -86,7 +86,7 @@ export default function SignIn() {
 
 const styles = StyleSheet.create({
   forgot: { alignSelf: "flex-end", marginTop: 14 },
-  forgotLabel: { fontSize: 14, fontWeight: "700", color: brand.ink },
+  forgotLabel: { fontSize: 14, fontWeight: "600", color: brand.ink },
 
   primary: { marginTop: 16 },
 
@@ -98,5 +98,5 @@ const styles = StyleSheet.create({
   rule: { flex: 1, height: 1, backgroundColor: brand.ink, opacity: 0.1 },
   or: { marginHorizontal: 12, fontSize: 13, color: brand.muted },
 
-  g: { fontSize: 20, fontWeight: "800", color: brand.ink },
+  g: { fontSize: 20, fontWeight: "600", color: brand.ink },
 });
