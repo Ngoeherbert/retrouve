@@ -34,6 +34,7 @@ export default function RootLayout() {
           <Stack.Screen name="settings" />
           <Stack.Screen name="my-report/[id]" />
           <Stack.Screen name="dev-index" />
+          <Stack.Screen name="org" />
           <Stack.Screen name="filters" options={{ presentation: 'modal' }} />
           <Stack.Screen name="rate/[id]" options={{ presentation: 'modal' }} />
           <Stack.Screen name="report-post/[id]" options={{ presentation: 'modal' }} />
